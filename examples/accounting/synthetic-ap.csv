@@ -1,0 +1,4 @@
+vendor_code;purchase_ref;item_code;ccy;billed_qty;net_unit_cost;document_ref;document_line;uom
+V0001;PO-100;Tile-A;EUR;100;12,00;INV-100;1;EA
+V0001;PO-200;Cement-B;EUR;40;8,00;INV-200;1;EA
+V0001;PO-200;Cement-B;EUR;40;8,00;INV-200;1;EA

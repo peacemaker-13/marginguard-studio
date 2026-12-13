@@ -1,0 +1,13 @@
+.venv/
+.ocr-runtime/
+runtime/
+output/
+__pycache__/
+*.pyc
+.env
+.env.*
+*.sqlite*
+*.db
+*.xlsx
+*.log
+.DS_Store

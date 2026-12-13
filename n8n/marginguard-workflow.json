@@ -1,0 +1,10 @@
+{
+  "name": "MarginGuard local synthetic audit",
+  "nodes": [
+    {"parameters": {}, "id": "manual", "name": "Manual Trigger", "type": "n8n-nodes-base.manualTrigger", "typeVersion": 1, "position": [0,0]},
+    {"parameters":{"jsCode":"return [{json:{orders:[{supplier:'Demo Supplies',order_id:'PO-100',sku:'Tile-A',currency:'EUR',quantity:100,unit_price:10}],deliveries:[{supplier:'Demo Supplies',order_id:'PO-100',sku:'Tile-A',currency:'EUR',quantity:95,delivery_id:'DN-100'}],invoices:[{supplier:'Demo Supplies',order_id:'PO-100',sku:'Tile-A',currency:'EUR',quantity:100,unit_price:12,invoice_id:'INV-100',line_id:'1'}]}}];"},"id":"example","name":"Synthetic data","type":"n8n-nodes-base.code","typeVersion":2,"position":[240,0]},
+    {"parameters":{"method":"POST","url":"http://127.0.0.1:8000/audit","sendBody":true,"specifyBody":"json","jsonBody":"={{ JSON.stringify($json) }}","options":{}},"id":"audit","name":"Local audit","type":"n8n-nodes-base.httpRequest","typeVersion":4.2,"position":[480,0]}
+  ],
+  "connections":{"Manual Trigger":{"main":[[{"node":"Synthetic data","type":"main","index":0}]]},"Synthetic data":{"main":[[{"node":"Local audit","type":"main","index":0}]]}},
+  "active":false,"settings":{"executionOrder":"v1"}
+}

@@ -1,0 +1,4 @@
+supplier,order_id,sku,currency,quantity,unit_price,invoice_id,line_id
+Demo Supplies,PO-100,Tile-A,EUR,100,12,INV-100,1
+Demo Supplies,PO-200,Cement-B,EUR,40,8,INV-200,1
+Demo Supplies,PO-200,Cement-B,EUR,40,8,INV-200,1

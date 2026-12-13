@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarginGuard Studio</title>
+<link rel="stylesheet" href="/studio.css">
+<script src="/locale.js" defer></script><script src="/app.js" defer></script>
+</head>
+<body data-demo="{{DEMO}}">
+<a class="skip" href="#content" data-i="skip">Перейти к содержимому</a>
+<div class="shell">
+<aside class="rail">
+  <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 42"><rect width="42" height="42" rx="13" fill="#2871eb"/><path d="M11 28v-8l6 3.8 6-7 8-3.8v15" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="31" cy="13" r="2" fill="#b9ddff"/></svg><div><strong>MarginGuard</strong><small>STUDIO</small></div></div>
+  <div class="rail-note" data-i="rail">Рабочее пространство</div>
+  <nav aria-label="Навигация" data-label="nav">
+    <button class="nav is-active" data-page="work" aria-current="page"><span class="nav-icon" aria-hidden="true">▦</span><span data-i="work">Сверка</span></button>
+    <button class="nav" data-page="guide"><span class="nav-icon" aria-hidden="true">⌑</span><span data-i="guide">Инструкция</span></button>
+  </nav>
+  <div class="rail-footer"><span class="dot"></span><span data-i="local">Локальный режим</span></div>
+</aside>
+<main id="content">
+  <header class="top">
+    <div class="crumb"><span>MarginGuard</span><span aria-hidden="true"> / </span><strong id="crumb" data-i="work">Сверка</strong></div>
+    <div class="top-actions">
+      <span class="mode" id="mode" data-i="pilot">Локальный пилот</span>
+      <label class="sr" for="language" data-i="language">Язык интерфейса</label>
+      <select id="language"><option value="ru" lang="ru">Русский</option><option value="en" lang="en">English</option><option value="el" lang="el">Ελληνικά</option></select>
+    </div>
+  </header>
+  <div class="canvas">
+    <section id="page-work" data-view="work">
+      <div class="mast">
+        <div class="mast-copy"><div class="eyebrow"><span class="bar"></span><span data-i="kicker">КОНТРОЛЬ ЗАКУПОК</span></div>
+        <h1 data-i="hero">Сверка без догадок.</h1><p data-i="heroText">Сопоставьте заказ, поставку и счёт. Проверьте расхождения и выгрузите результат в Excel.</p></div>
+        <div class="diagram" aria-hidden="true"><svg viewBox="0 0 350 195" fill="none"><path d="M6 151C96 151 81 52 151 52C223 52 239 138 343 138M6 168C96 168 90 75 153 75C221 75 241 154 343 154M6 185C96 185 104 99 155 99C213 99 243 171 343 171M6 134C96 134 72 29 149 29C225 29 237 122 343 122" stroke="#73a6f2" stroke-opacity=".46"/><path d="M15 151C101 151 82 52 151 52C225 52 236 138 343 138" stroke="#357ceb" stroke-width="2"/><circle cx="151" cy="52" r="14" fill="#9cc8ff" fill-opacity=".4"/><circle cx="151" cy="52" r="5" fill="#3c85ed"/><circle cx="151" cy="52" r="2" fill="white"/><circle cx="285" cy="130" r="4" fill="#78a8f3"/></svg></div>
+      </div>
+      <section class="card auth" aria-labelledby="accessTitle">
+        <div><h2 id="accessTitle" data-i="access">Доступ к отчётам</h2><p id="accessHelp" data-i="accessHelp">Введите ключ рабочего пространства из окна запуска.</p></div>
+        <div class="controls auth-controls">
+          <label class="sr" for="key" data-i="key">Ключ оператора</label>
+          <input id="key" type="password" maxlength="43" autocomplete="off" data-placeholder="key" placeholder="Ключ оператора">
+          <button class="primary" id="connect" data-i="connect">Открыть отчёты</button>
+          <button class="quiet" id="leave" data-i="leave" hidden>Выйти</button>
+        </div>
+      </section>
+      <p class="status" id="status" role="status" aria-live="polite" hidden></p>
+      <div id="workspace" hidden>
+        <div class="workflow">
+          <section class="card intake" aria-labelledby="intakeTitle">
+            <div class="step" data-i="step1">ШАГ 01</div><h2 id="intakeTitle" data-i="intake">Загрузите документы</h2>
+            <p data-i="intakeText">Три файла CSV или XLSX, до 2 МиБ каждый.</p>
+            <div class="file-grid">
+              <label class="file-tile" for="orders"><span class="file-num">01</span><strong data-i="orders">Заказ</strong><small data-i="ordersTip">Что согласовано с поставщиком</small><span class="file-tag" id="ordersName" data-i="choose">Выбрать файл</span><input id="orders" type="file" accept=".csv,.xlsx" class="sr"></label>
+              <label class="file-tile" for="deliveries"><span class="file-num">02</span><strong data-i="deliveries">Накладная</strong><small data-i="deliveriesTip">Что фактически поставлено</small><span class="file-tag" id="deliveriesName" data-i="choose">Выбрать файл</span><input id="deliveries" type="file" accept=".csv,.xlsx" class="sr"></label>
+              <label class="file-tile" for="invoices"><span class="file-num">03</span><strong data-i="invoices">Счёт</strong><small data-i="invoicesTip">Что выставлено к оплате</small><span class="file-tag" id="invoicesName" data-i="choose">Выбрать файл</span><input id="invoices" type="file" accept=".csv,.xlsx" class="sr"></label>
+            </div>
+            <div class="inline"><label class="check"><input id="mapped" type="checkbox"><span data-i="mapped">Бухгалтерская выгрузка</span></label>
+              <span class="tip"><button type="button" class="hint" data-label="more" aria-describedby="mappingTip">?</button><span class="bubble" id="mappingTip" role="tooltip" data-i="mappedTip">Включайте только для CSV, сопоставленного с вашей схемой.</span></span></div>
+            <details class="manual" id="manualPanel"><summary data-i="manual">Ввести строки счёта вручную</summary>
+              <label for="manual" data-i="manualText">Перенесите сверенные с оригиналом строки в CSV.</label>
+              <textarea id="manual" rows="5" aria-describedby="csvFields"></textarea>
+              <p class="field-format" id="csvFields">supplier, order_id, sku, currency, quantity, unit_price, invoice_id, line_id</p>
+              <label class="check"><input id="confirm" type="checkbox"><span data-i="confirm">Я сверил эти строки с оригиналом.</span></label>
+            </details>
+            <div class="controls panel-actions"><button class="primary" id="audit" data-i="audit">Сверить</button><button class="secondary" id="demo" data-i="demo" hidden>Тестовая выгрузка</button></div>
+          </section>
+          <section class="card scan" aria-labelledby="scanTitle">
+            <div class="step" data-i="optional">ДОПОЛНИТЕЛЬНО</div><h2 id="scanTitle" data-i="scan">Распознавание скана</h2>
+            <p data-i="scanText">PDF, PNG или JPEG до 5 МиБ. Для PDF — до трёх страниц.</p>
+            <label class="file-tile compact" for="scan"><strong data-i="source">Исходный скан</strong><span class="file-tag" id="scanName" data-i="choose">Выбрать файл</span><input id="scan" class="sr" type="file" accept=".pdf,.png,.jpeg,.jpg"></label>
+            <label for="lang" data-i="ocrLang">Язык документа</label><select id="lang"><option value="eng" data-i="ocrEn">Английский</option><option value="eng+ell" data-i="ocrMix">Английский + греческий</option><option value="ell" data-i="ocrEl">Греческий</option></select>
+            <button class="secondary" id="ocr" data-i="ocr">Распознать скан</button>
+            <p class="callout" data-i="ocrCaution">Результат — черновик. Цифры не попадают в сверку автоматически.</p>
+            <pre id="draft" class="draft" tabindex="0" data-label="draft" hidden></pre>
+          </section>
+        </div>
+        <section class="card results" aria-labelledby="resultsTitle">
+          <div class="result-head"><div><div class="step" data-i="step2">ШАГ 02</div><h2 id="resultsTitle" data-i="results">Результаты и история</h2></div>
+            <div class="controls"><label class="sr" for="audits" data-i="auditPicker">Отчёт</label><select id="audits"></select><button class="secondary" id="read" data-i="read">Открыть</button></div></div>
+          <p id="empty" class="empty" data-i="empty">Выберите отчёт или загрузите документы, чтобы увидеть расхождения.</p>
+          <div id="metrics" hidden><div class="metrics"><div><small data-i="exposure">Потенциальное расхождение</small><strong id="sum"></strong></div><div><small data-i="items">Позиций для проверки</small><strong id="count"></strong></div><div><small data-i="state">Статус</small><strong id="reviewState"></strong></div></div>
+          <p class="muted" data-i="net">Без НДС. Это оценка для проверки, не подтверждённая экономия.</p>
+          <div id="findings" class="findings"></div></div>
+          <div class="controls result-actions" id="resultActions" hidden>
+            <button class="primary" id="xlsx" disabled data-i="xlsx">Скачать Excel</button>
+            <button class="secondary" id="reviewed" disabled data-i="reviewed">Проверено</button>
+            <button class="secondary" id="follow" disabled data-i="follow">Нужна проверка</button>
+            <button class="danger" id="remove" disabled data-i="remove">Удалить отчёт</button></div>
+        </section>
+      </div>
+    </section>
+    <section id="page-guide" data-view="guide" hidden>
+      <div class="mast guide-mast"><div class="mast-copy"><div class="eyebrow"><span class="bar"></span><span data-i="guideKicker">КАК ПОЛЬЗОВАТЬСЯ</span></div><h1 data-i="guideTitle">От файлов до отчёта.</h1><p data-i="guideLead">Как загрузить документы, проверить цифры и получить понятный отчёт.</p></div></div>
+      <div class="guide-grid">
+        <article class="card"><span class="step">01</span><h2 data-i="g1">Войдите</h2><p data-i="g1t">Скопируйте ключ из окна запуска. Он открывает только ваше рабочее пространство.</p></article>
+        <article class="card"><span class="step">02</span><h2 data-i="g2">Загрузите три файла</h2><p data-i="g2t">Заказ, накладная и счёт. Для бухгалтерского CSV администратор заранее настраивает соответствие колонок.</p></article>
+        <article class="card"><span class="step">03</span><h2 data-i="g3">Сверьте скан вручную</h2><p data-i="g3t">OCR необязателен. Сравните распознанные строки с оригиналом и подтвердите ручной ввод.</p></article>
+        <article class="card"><span class="step">04</span><h2 data-i="g4">Разберите расхождения</h2><p data-i="g4t">Проверьте цену, количество и дубли. Скачайте Excel и сохраните статус. Оплата не запускается.</p></article>
+      </div>
+      <section class="card guide-card"><h2 data-i="boundaries">Что важно знать</h2><ul><li data-i="b1">До 2 МиБ на файл CSV или XLSX; в XLSX используется первый лист без формул.</li><li data-i="b2">Скан обрабатывается локально. Оригиналы не сохраняются в отчётах.</li><li data-i="b3">Демо рассчитано на вымышленные данные. При закрытии демо его отчёты удаляются.</li><li data-i="b4">Сохранённая копия Excel остаётся у вас, даже если отчёт удалён в приложении.</li></ul><button class="primary" id="back" data-i="back">Вернуться к сверке</button></section>
+    </section>
+  </div>
+</main></div>
+</body></html>

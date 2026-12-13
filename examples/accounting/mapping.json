@@ -1,0 +1,9 @@
+{
+  "fields": {"supplier":"vendor_code","order_id":"purchase_ref","sku":"item_code","currency":"ccy","quantity":"billed_qty","unit_price":"net_unit_cost","invoice_id":"document_ref","line_id":"document_line"},
+  "delimiter":";",
+  "decimal":",",
+  "unit_column":"uom",
+  "unit":"EA",
+  "vendors":{"V0001":"Demo Supplies"},
+  "currencies":["EUR"]
+}

@@ -1,0 +1,77 @@
+{
+  "name": "MarginGuard Team · synthetic accounting export",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "manual",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "return [{json:{\"mode\":\"mapped\",\"files\":{\"orders\":{\"name\":\"orders.csv\",\"data\":\"c3VwcGxpZXIsb3JkZXJfaWQsc2t1LGN1cnJlbmN5LHF1YW50aXR5LHVuaXRfcHJpY2UKRGVtbyBTdXBwbGllcyxQTy0xMDAsVGlsZS1BLEVVUiwxMDAsMTAKRGVtbyBTdXBwbGllcyxQTy0yMDAsQ2VtZW50LUIsRVVSLDQwLDgK\"},\"deliveries\":{\"name\":\"deliveries.csv\",\"data\":\"c3VwcGxpZXIsb3JkZXJfaWQsc2t1LGN1cnJlbmN5LHF1YW50aXR5LGRlbGl2ZXJ5X2lkCkRlbW8gU3VwcGxpZXMsUE8tMTAwLFRpbGUtQSxFVVIsOTUsRE4tMTAwCkRlbW8gU3VwcGxpZXMsUE8tMjAwLENlbWVudC1CLEVVUiw0MCxETi0yMDAK\"},\"invoices\":{\"name\":\"invoices.csv\",\"data\":\"dmVuZG9yX2NvZGU7cHVyY2hhc2VfcmVmO2l0ZW1fY29kZTtjY3k7YmlsbGVkX3F0eTtuZXRfdW5pdF9jb3N0O2RvY3VtZW50X3JlZjtkb2N1bWVudF9saW5lO3VvbQpWMDAwMTtQTy0xMDA7VGlsZS1BO0VVUjsxMDA7MTIsMDA7SU5WLTEwMDsxO0VBClYwMDAxO1BPLTIwMDtDZW1lbnQtQjtFVVI7NDA7OCwwMDtJTlYtMjAwOzE7RUEKVjAwMDE7UE8tMjAwO0NlbWVudC1CO0VVUjs0MDs4LDAwO0lOVi0yMDA7MTtFQQo=\"}}}}];"
+      },
+      "id": "example",
+      "name": "Synthetic data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        240,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "http://127.0.0.1:8770/api/import",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json) }}",
+        "options": {},
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth"
+      },
+      "id": "audit",
+      "name": "Local audit",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        480,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [
+        [
+          {
+            "node": "Synthetic data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Synthetic data": {
+      "main": [
+        [
+          {
+            "node": "Local audit",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1"
+  }
+}
